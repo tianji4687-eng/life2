@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLog - 只为小众生活服务的秘密基地</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #2563eb 0%, #9333ea 100%);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .active-page {
+            display: block !important;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white text-sm font-bold">
+                        LL
+                    </div>
+                    <div>
+                        <div class="font-bold text-lg text-blue-600">LifeLog</div>
+                        <div class="text-xs text-gray-500">只为小众生活服务的秘密基地</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a onclick="showPage('home')" class="text-gray-700 font-medium cursor-pointer hover:text-blue-600">首页</a>
+                    <a onclick="showPage('features')" class="text-gray-700 font-medium cursor-pointer hover:text-blue-600">功能</a>
+                    <a onclick="showPage('pricing')" class="text-gray-700 font-medium cursor-pointer hover:text-blue-600">定价</a>
+                    <a onclick="showPage('resources')" class="text-gray-700 font-medium cursor-pointer hover:text-blue-600">资源</a>
+                    <a onclick="showPage('dashboard')" class="text-gray-700 font-medium cursor-pointer hover:text-blue-600">我的内容</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex gap-3">
+                    <button onclick="showPage('dashboard')" class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50">登录</button>
+                    <button onclick="showPage('dashboard')" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700">上传内容</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="md:hidden mt-4 pb-4 space-y-3 border-t border-gray-200 pt-4 hidden" id="mobileMenu">
+                <a onclick="showPage('home'); toggleMobileMenu()" class="block text-gray-700 font-medium py-2 cursor-pointer">首页</a>
+                <a onclick="showPage('features'); toggleMobileMenu()" class="block text-gray-700 font-medium py-2 cursor-pointer">功能</a>
+                <a onclick="showPage('pricing'); toggleMobileMenu()" class="block text-gray-700 font-medium py-2 cursor-pointer">定价</a>
+                <a onclick="showPage('resources'); toggleMobileMenu()" class="block text-gray-700 font-medium py-2 cursor-pointer">资源</a>
+                <a onclick="showPage('dashboard'); toggleMobileMenu()" class="block text-gray-700 font-medium py-2 cursor-pointer">我的内容</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Home Page -->
+        <div id="home" class="active-page">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-br from-blue-50 via-white to-purple-50 py-20 md:py-32">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="mb-4 text-sm font-semibold text-blue-600 uppercase">✨ 只为小众生活服务</div>
+                            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                                记录生活，<span class="gradient-text">分享故事</span>
+                            </h1>
+                            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                                LifeLog 是一个为小众生活爱好者打造的秘密基地。轻松记录生活中的每一个精彩时刻，与志同道合的人分享你的独特故事。
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <button onclick="showPage('dashboard')" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium">
+                                    ▶ 立即开始
+                                </button>
+                                <button onclick="showPage('features')" class="border-2 border-gray-300 px-8 py-3 rounded-lg font-medium hover:bg-gray-50">
+                                    了解功能
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl aspect-square flex items-center justify-center shadow-2xl">
+                                <div class="text-center">
+                                    <div style="font-size: 96px;">🎥</div>
+                                    <p class="text-white text-xl font-semibold">开始你的视频日志</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Grid -->
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">强大的功能</h2>
+                        <p class="text-lg text-gray-600">为小众生活爱好者量身定制的完整工具集</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 rounded-xl p-8 card-hover">
+                            <div class="mb-4 text-4xl">📤</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">轻松上传</h3>
+                            <p class="text-gray-600">支持多种文件格式，拖拽上传，快速便捷</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-8 card-hover">
+                            <div class="mb-4 text-4xl">💾</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">安全保存</h3>
+                            <p class="text-gray-600">云端存储，永久保留，随时访问</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-8 card-hover">
+                            <div class="mb-4 text-4xl">🌍</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">自由分享</h3>
+                            <p class="text-gray-600">与志同道合的人分享，建立专属社区</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-20 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">准备好开始了吗？</h2>
+                    <button onclick="showPage('dashboard')" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-3 rounded-lg font-medium">
+                        立即开始使用
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Features Page -->
+        <div id="features" class="hidden">
+            <section class="bg-gradient-to-br from-blue-50 to-purple-50 py-16 md:py-24">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                            强大的功能，<span class="gradient-text">轻松使用</span>
+                        </h1>
+                        <p class="text-lg text-gray-600">为小众生活爱好者量身定制的完整功能集</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="space-y-20">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                            <div>
+                                <div class="mb-6 text-5xl">📤</div>
+                                <h2 class="text-3xl font-bold text-gray-900 mb-4">轻松上传文件</h2>
+                                <p class="text-lg text-gray-600 mb-6">支持图片、视频、音频等多种格式。拖拽上传或点击选择，快速便捷。</p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-center gap-3">
+                                        <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                                        <span class="text-gray-700">支持多种文件格式</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                                        <span class="text-gray-700">拖拽上传</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <div class="w-2 h-2 bg-blue-600 rounded-full"></div>
+                                        <span class="text-gray-700">快速处理</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl aspect-square flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-6xl opacity-20 mb-4">📤</div>
+                                    <p class="text-gray-500">上传演示</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 gradient-bg text-white">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">开始探索所有功能</h2>
+                    <button onclick="showPage('dashboard')" class="bg-white text-blue-600 hover:bg-gray-100 px-10 py-3 rounded-lg font-medium">
+                        立即开始
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Pricing Page -->
+        <div id="pricing" class="hidden">
+            <section class="bg-gradient-to-br from-blue-50 to-purple-50 py-16 md:py-24">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">简单透明的定价</h1>
+                        <p class="text-lg text-gray-600">选择适合你的计划，开始创作。无隐藏费用，随时取消。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        <div class="bg-gray-50 border-2 border-gray-200 rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-2 text-gray-900">免费版</h3>
+                            <p class="text-sm text-gray-600 mb-6">适合刚开始的创作者</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold text-gray-900">¥0</span>
+                                <span class="text-sm ml-2 text-gray-600">永久免费</span>
+                            </div>
+                            <button class="w-full mb-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+                                立即开始
+                            </button>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-blue-600">✓</span>
+                                    <span class="text-gray-700">每天 10 条发布</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-blue-600">✓</span>
+                                    <span class="text-gray-700">基础文件上传</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-blue-600">✓</span>
+                                    <span class="text-gray-700">1GB 云存储</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-2xl p-8 shadow-2xl scale-105">
+                            <div class="bg-white text-blue-600 inline-block px-4 py-1 rounded-full text-sm font-semibold mb-4">
+                                最受欢迎
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">专业版</h3>
+                            <p class="text-sm text-blue-100 mb-6">无限发布</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold">¥99</span>
+                                <span class="text-sm ml-2 text-blue-100">每月</span>
+                            </div>
+                            <button class="w-full mb-8 py-3 bg-white text-blue-600 rounded-lg font-semibold hover:bg-gray-100">
+                                升级到专业版
+                            </button>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <span>✓</span>
+                                    <span>无限发布</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span>✓</span>
+                                    <span>100GB 云存储</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span>✓</span>
+                                    <span>高级分享功能</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border-2 border-gray-200 rounded-2xl p-8">
+                            <h3 class="text-2xl font-bold mb-2 text-gray-900">企业版</h3>
+                            <p class="text-sm text-gray-600 mb-6">适合团队</p>
+                            <div class="mb-6">
+                                <span class="text-5xl font-bold text-gray-900">¥999</span>
+                                <span class="text-sm ml-2 text-gray-600">每月</span>
+                            </div>
+                            <button class="w-full mb-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+                                联系销售
+                            </button>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-blue-600">✓</span>
+                                    <span class="text-gray-700">所有专业版功能</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-blue-600">✓</span>
+                                    <span class="text-gray-700">无限云存储</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-blue-600">✓</span>
+                                    <span class="text-gray-700">团队协作</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Section -->
+            <section class="py-20 bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-gray-900 text-center mb-16">支付方式</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                        <div class="bg-white rounded-2xl p-8 text-center shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">微信支付</h3>
+                            <p class="text-gray-600 mb-6">推荐使用微信支付，快速安全</p>
+                            <div class="bg-white border-2 border-gray-200 rounded-lg p-4 mb-6 inline-block">
+                                <img src="/home/ubuntu/wechat-qr.jpg" alt="微信支付二维码" style="width: 200px; height: 200px; object-fit: cover;">
+                            </div>
+                            <p class="text-sm text-gray-600">扫描二维码进行支付</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-8 text-center shadow-lg">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-4">其他支付方式</h3>
+                            <p class="text-gray-600 mb-6">我们还支持多种支付方式</p>
+                            <div class="space-y-4">
+                                <button class="w-full py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50">
+                                    支付宝支付
+                                </button>
+                                <button class="w-full py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50">
+                                    银行卡支付
+                                </button>
+                                <button class="w-full py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50">
+                                    联系客服
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Resources Page -->
+        <div id="resources" class="hidden">
+            <section class="bg-gradient-to-br from-blue-50 to-purple-50 py-16 md:py-24">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="text-center max-w-3xl mx-auto">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">学习和资源</h1>
+                        <p class="text-lg text-gray-600">获取文档、教程和支持，充分利用 LifeLog 的所有功能。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-gray-50 rounded-xl p-8 card-hover cursor-pointer">
+                            <div class="mb-4 text-4xl">📚</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">完整文档</h3>
+                            <p class="text-gray-600 mb-4">详细的 API 文档和集成指南</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-8 card-hover cursor-pointer">
+                            <div class="mb-4 text-4xl">🎥</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">视频教程</h3>
+                            <p class="text-gray-600 mb-4">从基础到高级的视频教程</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-8 card-hover cursor-pointer">
+                            <div class="mb-4 text-4xl">📝</div>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-3">博客文章</h3>
+                            <p class="text-gray-600 mb-4">最新的技巧和最佳实践</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dashboard Page (My Content) -->
+        <div id="dashboard" class="hidden">
+            <section class="bg-gradient-to-br from-blue-50 to-purple-50 py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">我的内容</h1>
+                    <p class="text-lg text-gray-600">管理你的文件、保存和发布内容</p>
+                </div>
+            </section>
+
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Upload Section -->
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-2xl p-8 border-2 border-gray-200">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-6">上传文件</h2>
+                                <div class="border-2 border-dashed border-blue-600 rounded-lg p-8 text-center bg-blue-50 cursor-pointer hover:bg-blue-100 transition" onclick="document.getElementById('fileInput').click()">
+                                    <div class="text-5xl mb-4">📁</div>
+                                    <p class="text-lg font-semibold text-gray-900 mb-2">拖拽文件到这里或点击选择</p>
+                                    <p class="text-sm text-gray-600">支持图片、视频、音频等多种格式</p>
+                                    <input type="file" id="fileInput" class="hidden" onchange="handleFileSelect(event)">
+                                </div>
+
+                                <!-- Uploaded Files List -->
+                                <div class="mt-8">
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-4">已上传的文件</h3>
+                                    <div id="filesList" class="space-y-3">
+                                        <p class="text-gray-500">暂无文件</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Section -->
+                        <div>
+                            <div class="bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-2xl p-8 mb-6">
+                                <h3 class="text-lg font-semibold mb-4">今日发布统计</h3>
+                                <div class="text-center">
+                                    <div class="text-5xl font-bold mb-2" id="publishCount">0</div>
+                                    <p class="text-blue-100">/ 10 条</p>
+                                    <div class="mt-4 bg-white bg-opacity-20 rounded-lg p-3">
+                                        <p class="text-sm">免费版每天限制 10 条</p>
+                                        <p class="text-xs text-blue-100 mt-2">升级到专业版可无限发布</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="upgradePlan()" class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 mb-4">
+                                升级到专业版
+                            </button>
+
+                            <div class="bg-gray-50 rounded-2xl p-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">快速操作</h3>
+                                <button onclick="publishContent()" class="w-full py-2 bg-green-600 text-white rounded-lg font-semibold hover:bg-green-700 mb-2">
+                                    📤 发布内容
+                                </button>
+                                <button onclick="showPage('pricing')" class="w-full py-2 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50">
+                                    💳 查看定价
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-20">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center text-white text-sm font-bold">
+                            LL
+                        </div>
+                        <span class="font-bold text-white">LifeLog</span>
+                    </div>
+                    <p class="text-sm text-gray-400">只为小众生活服务的秘密基地</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-4">产品</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a onclick="showPage('features')" class="text-gray-400 hover:text-white transition cursor-pointer">功能</a></li>
+                        <li><a onclick="showPage('pricing')" class="text-gray-400 hover:text-white transition cursor-pointer">定价</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-4">资源</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a onclick="showPage('resources')" class="text-gray-400 hover:text-white transition cursor-pointer">文档</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">博客</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-white mb-4">法律</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">隐私政策</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">服务条款</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-sm text-gray-400">© 2025 LifeLog. 保留所有权利。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('[id="home"], [id="features"], [id="pricing"], [id="resources"], [id="dashboard"]');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('active-page');
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.remove('hidden');
+                selectedPage.classList.add('active-page');
+            }
+            
+            // Close mobile menu
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenu) {
+                mobileMenu.classList.add('hidden');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Update publish count if on dashboard
+            if (pageId === 'dashboard') {
+                updatePublishCount();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // File Management
+        function handleFileSelect(event) {
+            const files = event.target.files;
+            if (files.length > 0) {
+                const filesList = document.getElementById('filesList');
+                filesList.innerHTML = '';
+                
+                for (let file of files) {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'bg-gray-100 rounded-lg p-4 flex items-center justify-between';
+                    fileItem.innerHTML = `
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📄</span>
+                            <div>
+                                <p class="font-semibold text-gray-900">${file.name}</p>
+                                <p class="text-sm text-gray-600">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                            </div>
+                        </div>
+                        <button onclick="saveFile('${file.name}')" class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+                            保存
+                        </button>
+                    `;
+                    filesList.appendChild(fileItem);
+                }
+            }
+        }
+
+        function saveFile(fileName) {
+            alert(`✅ 文件 "${fileName}" 已保存到云端！`);
+        }
+
+        function publishContent() {
+            const publishCount = parseInt(localStorage.getItem('publishCount') || '0');
+            
+            if (publishCount >= 10) {
+                alert('❌ 今天已达到免费版发布限制（10 条）\n\n升级到专业版可无限发布！');
+                showPage('pricing');
+                return;
+            }
+
+            // Increment publish count
+            localStorage.setItem('publishCount', (publishCount + 1).toString());
+            localStorage.setItem('lastPublishDate', new Date().toDateString());
+            
+            alert(`✅ 内容已发布！\n\n今日已发布: ${publishCount + 1}/10`);
+            updatePublishCount();
+        }
+
+        function updatePublishCount() {
+            const today = new Date().toDateString();
+            const lastPublishDate = localStorage.getItem('lastPublishDate');
+            
+            // Reset if it's a new day
+            if (lastPublishDate !== today) {
+                localStorage.setItem('publishCount', '0');
+                localStorage.setItem('lastPublishDate', today);
+            }
+            
+            const count = parseInt(localStorage.getItem('publishCount') || '0');
+            document.getElementById('publishCount').textContent = count;
+        }
+
+        function upgradePlan() {
+            showPage('pricing');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+            updatePublishCount();
+        });
+    </script>
+</body>
+</html>
+
